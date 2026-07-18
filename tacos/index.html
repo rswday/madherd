@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rob &amp; Lauren's Taco Night — RSVP</title>
+<meta name="description" content="Pick a date for Rob & Lauren's Taco Night in September.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌮</text></svg>">
+</head>
+<body>
+
+<div class="papel">
+  <span class="flag"></span><span class="flag"></span><span class="flag"></span><span class="flag"></span>
+  <span class="flag"></span><span class="flag"></span><span class="flag"></span><span class="flag"></span>
+  <span class="flag"></span><span class="flag"></span><span class="flag"></span><span class="flag"></span>
+  <span class="flag"></span><span class="flag"></span><span class="flag"></span><span class="flag"></span>
+  <span class="flag"></span><span class="flag"></span><span class="flag"></span><span class="flag"></span>
+  <span class="flag"></span><span class="flag"></span><span class="flag"></span><span class="flag"></span>
+</div>
+
+<nav>
+  <a href="index.html" class="active">RSVP</a>
+  <a href="menu.html">Menu</a>
+  <a href="invite.html">The Invite</a>
+</nav>
+
+<header class="hero">
+  <span class="taco-emoji">🌮🌮🌮</span>
+  <div class="kicker">Rob &amp; Lauren invite you to</div>
+  <h1>Taco Night</h1>
+  <p class="sub">Prawn, beef and chicken tacos, endless margaritas, and a little friendly competition. First things first — help us pick a date in September!</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>🗳️ Which dates work for you?</h2>
+    <p>Tick <strong>every</strong> date you could make. We'll go with whatever suits the most people and let everyone know the final date.</p>
+
+    <!-- ================================================================
+         SETUP: Replace the action URL below with YOUR Formspree endpoint
+         so responses land in Rob's inbox. See setup notes from Claude.
+         ================================================================ -->
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Lauren" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email or phone (so we can send the final details)</label>
+        <input type="text" id="email" name="contact" placeholder="Optional but handy">
+      </div>
+
+      <div class="field">
+        <label>Dates that work for me (tick all that apply)</label>
+        <div class="dates">
+          <label class="date-opt">
+            <input type="checkbox" name="available_dates" value="Fri 4 Sept">
+            <span><span class="d-main">Friday 4 September</span><br><span class="d-sub">Evening kick-off · 7pm</span></span>
+          </label>
+          <label class="date-opt">
+            <input type="checkbox" name="available_dates" value="Sat 12 Sept">
+            <span><span class="d-main">Saturday 12 September</span><br><span class="d-sub">Afternoon into evening · 5pm</span></span>
+          </label>
+          <label class="date-opt">
+            <input type="checkbox" name="available_dates" value="Sat 19 Sept">
+            <span><span class="d-main">Saturday 19 September</span><br><span class="d-sub">Afternoon into evening · 5pm</span></span>
+          </label>
+          <label class="date-opt">
+            <input type="checkbox" name="available_dates" value="Sat 26 Sept">
+            <span><span class="d-main">Saturday 26 September</span><br><span class="d-sub">Afternoon into evening · 5pm</span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="bring">What could you bring? (see the Menu page for details)</label>
+        <select id="bring" name="i_can_bring">
+          <option value="Not sure yet">I'll decide later</option>
+          <option value="Margarita ingredients">🍹 Margarita ingredients (tequila, limes &amp; co.)</option>
+          <option value="Tortilla chips">🫓 Tortilla chips</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="notes">Anything else? (dietary needs, +1s, hot-sauce bravery level)</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Optional"></textarea>
+      </div>
+
+      <div class="center">
+        <button type="submit" class="btn">Send my RSVP 🌶️</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="callout">
+    <h2>🌮 Curious what's cooking?</h2>
+    <p>Peek at the full menu — prawn, beef &amp; chicken tacos, a loaded toppings bar, and what to bring.</p>
+    <a href="menu.html" class="btn teal">See the Menu</a>
+  </div>
+
+</div>
+
+<footer>
+  Made with <span class="heart">♥</span> for Taco Night · madherd.com/tacos
+</footer>
+
+</body>
+</html>
