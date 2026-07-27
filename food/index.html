@@ -203,7 +203,7 @@
         const id = section.category + "|" + item.name;
         const row = document.createElement("label");
         row.className = "shop-item" + (ticked.has(id) ? " done" : "");
-        const url = "https://www.ocado.com/search?entry=" + encodeURIComponent(item.ocado);
+        const url = "https://www.ocado.com/search?q=" + encodeURIComponent(item.ocado);
         row.innerHTML = `
           <input type="checkbox" ${ticked.has(id) ? "checked" : ""}>
           <span class="name">${item.name}${item.qty ? `<small>${item.qty}</small>` : ""}</span>
