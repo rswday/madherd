@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madherd · food</title>
+  <style>
+    :root {
+      --pink: #ff69b4;
+      --pink-dark: #e0509c;
+      --pink-pale: #ffe9f4;
+      --ink: #2b2330;
+      --muted: #8a7f90;
+      --line: #f3dce9;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    header {
+      background: var(--pink);
+      color: #fff;
+      padding: 1.4rem 1.2rem 1.1rem;
+    }
+    header .brand {
+      color: #fff; text-decoration: none; font-weight: 700;
+      font-size: 1rem; opacity: .85; letter-spacing: -0.01em;
+    }
+    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-top: .1rem; }
+    header p { opacity: .9; font-size: .9rem; margin-top: .25rem; }
+
+    nav {
+      display: flex; gap: .5rem; padding: .8rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; background: #fff; z-index: 5;
+    }
+    nav button {
+      border: 1.5px solid var(--pink); background: #fff; color: var(--pink-dark);
+      font: inherit; font-weight: 600; font-size: .95rem;
+      padding: .5rem 1rem; border-radius: 999px; cursor: pointer;
+    }
+    nav button[aria-selected="true"] { background: var(--pink); color: #fff; }
+
+    main { max-width: 640px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+    .panel[hidden] { display: none; }
+
+    .week-label { font-size: .85rem; font-weight: 600; color: var(--pink-dark);
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
+    .week-note { color: var(--muted); font-size: .9rem; margin-bottom: 1.1rem; }
+
+    .card {
+      border: 1px solid var(--line); border-radius: 14px;
+      margin-bottom: .9rem; overflow: hidden; background: #fff;
+    }
+    .card summary {
+      list-style: none; cursor: pointer; padding: .95rem 1rem;
+      display: block;
+    }
+    .card summary::-webkit-details-marker { display: none; }
+    .card .meta { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .4rem; }
+    .tag {
+      font-size: .72rem; font-weight: 700; padding: .18rem .55rem; border-radius: 999px;
+      background: var(--pink-pale); color: var(--pink-dark);
+    }
+    .tag.protein { background: #eaf6ec; color: #2e7d43; }
+    .card h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
+    .card .tagline { color: var(--muted); font-size: .88rem; margin-top: .25rem; }
+    .card .body { padding: 0 1rem 1rem; border-top: 1px dashed var(--line); }
+    .card h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--pink-dark); margin: .9rem 0 .4rem; }
+    .card ul, .card ol { padding-left: 1.15rem; font-size: .92rem; line-height: 1.55; }
+    .card li { margin-bottom: .2rem; }
+    .qty { color: var(--muted); }
+    .lunchbox {
+      margin-top: .9rem; background: var(--pink-pale); border-radius: 10px;
+      padding: .6rem .8rem; font-size: .88rem;
+    }
+    .lunchbox strong { color: var(--pink-dark); }
+
+    .shop-section { margin-bottom: 1.4rem; }
+    .shop-section h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--pink-dark); margin-bottom: .5rem; }
+    .shop-item {
+      display: flex; align-items: center; gap: .7rem;
+      padding: .55rem .2rem; border-bottom: 1px solid var(--line);
+    }
+    .shop-item input[type=checkbox] {
+      width: 1.25rem; height: 1.25rem; accent-color: var(--pink); flex: none;
+    }
+    .shop-item .name { flex: 1; font-size: .95rem; }
+    .shop-item .name small { display: block; color: var(--muted); font-size: .8rem; }
+    .shop-item.done .name { text-decoration: line-through; color: var(--muted); }
+    .ocado-link {
+      flex: none; font-size: .78rem; font-weight: 700; text-decoration: none;
+      color: var(--pink-dark); border: 1.5px solid var(--pink);
+      padding: .28rem .6rem; border-radius: 999px;
+    }
+    .next-menu {
+      background: var(--pink-pale); border-radius: 14px; padding: 1rem; margin-bottom: 1.3rem;
+    }
+    .next-menu h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--pink-dark); margin-bottom: .5rem; }
+    .next-menu li { font-size: .92rem; margin-bottom: .25rem; }
+    .next-menu ul { padding-left: 1.1rem; }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 1rem 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">madherd</a>
+    <h1>food</h1>
+    <p id="subtitle"></p>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" id="tab-menu" aria-selected="true">This week's menu</button>
+    <button role="tab" id="tab-shop" aria-selected="false">Shopping list</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-menu">
+      <div class="week-label" id="menu-label"></div>
+      <p class="week-note">Four dinners, each making lunch for the next day. Two nights are yours for eating out.</p>
+      <div id="recipes"></div>
+    </section>
+
+    <section class="panel" id="panel-shop" hidden>
+      <div class="week-label" id="shop-label"></div>
+      <p class="week-note">For your Sunday/Monday Ocado delivery. Tick things off as you add them to your basket.</p>
+      <div class="next-menu">
+        <h3>What you're buying for</h3>
+        <ul id="next-menu-list"></ul>
+      </div>
+      <div id="shopping"></div>
+    </section>
+  </main>
+
+  <footer>Menu refreshes every Monday morning.</footer>
+
+  <script src="data.js"></script>
+  <script>
+    const data = window.MENU_DATA;
+    const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+
+    document.getElementById("subtitle").textContent =
+      "Your week of eating, " + fmt(data.currentWeek.start) + " — refreshed every Monday.";
+    document.getElementById("menu-label").textContent = data.currentWeek.label;
+    document.getElementById("shop-label").textContent = "Shopping for the " + data.nextWeek.label.toLowerCase();
+
+    // Tabs
+    const tabs = { menu: document.getElementById("tab-menu"), shop: document.getElementById("tab-shop") };
+    const panels = { menu: document.getElementById("panel-menu"), shop: document.getElementById("panel-shop") };
+    function select(which) {
+      for (const k of Object.keys(tabs)) {
+        tabs[k].setAttribute("aria-selected", String(k === which));
+        panels[k].hidden = k !== which;
+      }
+    }
+    tabs.menu.onclick = () => select("menu");
+    tabs.shop.onclick = () => select("shop");
+
+    // Recipe cards
+    const recipesEl = document.getElementById("recipes");
+    for (const r of data.currentWeek.recipes) {
+      const d = document.createElement("details");
+      d.className = "card";
+      d.innerHTML = `
+        <summary>
+          <div class="meta">
+            <span class="tag">${r.cuisine}</span>
+            <span class="tag">${r.time} min</span>
+            <span class="tag protein">~${r.protein}g protein</span>
+          </div>
+          <h3>${r.name}</h3>
+          <div class="tagline">${r.tagline}</div>
+        </summary>
+        <div class="body">
+          <h4>Ingredients (dinner + tomorrow's lunch)</h4>
+          <ul>${r.ingredients.map(i => `<li>${i.item} <span class="qty">— ${i.qty}</span></li>`).join("")}</ul>
+          <h4>Method</h4>
+          <ol>${r.method.map(s => `<li>${s}</li>`).join("")}</ol>
+          <div class="lunchbox"><strong>Tomorrow's lunch:</strong> ${r.lunch}</div>
+        </div>`;
+      recipesEl.appendChild(d);
+    }
+
+    // Next week's menu summary on the shopping tab
+    document.getElementById("next-menu-list").innerHTML =
+      data.nextWeek.recipes.map(r => `<li>${r.name} <span class="qty">(${r.time} min · ~${r.protein}g protein)</span></li>`).join("");
+
+    // Shopping list with persistence + Ocado links
+    const storeKey = "madherd-shop-" + data.nextWeek.start;
+    const ticked = new Set(JSON.parse(localStorage.getItem(storeKey) || "[]"));
+    const shopEl = document.getElementById("shopping");
+    for (const section of data.nextWeek.shoppingList) {
+      const sec = document.createElement("div");
+      sec.className = "shop-section";
+      sec.innerHTML = `<h3>${section.category}</h3>`;
+      for (const item of section.items) {
+        const id = section.category + "|" + item.name;
+        const row = document.createElement("label");
+        row.className = "shop-item" + (ticked.has(id) ? " done" : "");
+        const url = "https://www.ocado.com/search?entry=" + encodeURIComponent(item.ocado);
+        row.innerHTML = `
+          <input type="checkbox" ${ticked.has(id) ? "checked" : ""}>
+          <span class="name">${item.name}${item.qty ? `<small>${item.qty}</small>` : ""}</span>
+          <a class="ocado-link" href="${url}" target="_blank" rel="noopener">Ocado ↗</a>`;
+        row.querySelector("input").addEventListener("change", e => {
+          e.target.checked ? ticked.add(id) : ticked.delete(id);
+          row.classList.toggle("done", e.target.checked);
+          localStorage.setItem(storeKey, JSON.stringify([...ticked]));
+        });
+        sec.appendChild(row);
+      }
+      shopEl.appendChild(sec);
+    }
+  </script>
+</body>
+</html>
