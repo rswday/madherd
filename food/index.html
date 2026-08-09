@@ -117,6 +117,7 @@
 
   <nav role="tablist">
     <button role="tab" id="tab-menu" aria-selected="true">This week's menu</button>
+    <button role="tab" id="tab-next-recipes" aria-selected="false">Next week's recipes</button>
     <button role="tab" id="tab-shop" aria-selected="false">Shopping list</button>
   </nav>
 
@@ -125,6 +126,12 @@
       <div class="week-label" id="menu-label"></div>
       <p class="week-note">Four dinners, each making lunch for the next day. Two nights are yours for eating out.</p>
       <div id="recipes"></div>
+    </section>
+
+    <section class="panel" id="panel-next-recipes" hidden>
+      <div class="week-label" id="next-recipes-label"></div>
+      <p class="week-note">Recipes for after your next Ocado delivery — handy if it lands a day early.</p>
+      <div id="recipes-next"></div>
     </section>
 
     <section class="panel" id="panel-shop" hidden>
@@ -148,11 +155,12 @@
     document.getElementById("subtitle").textContent =
       "Your week of eating, " + fmt(data.currentWeek.start) + " — refreshed every Monday.";
     document.getElementById("menu-label").textContent = data.currentWeek.label;
+    document.getElementById("next-recipes-label").textContent = data.nextWeek.label;
     document.getElementById("shop-label").textContent = "Shopping for the " + data.nextWeek.label.toLowerCase();
 
     // Tabs
-    const tabs = { menu: document.getElementById("tab-menu"), shop: document.getElementById("tab-shop") };
-    const panels = { menu: document.getElementById("panel-menu"), shop: document.getElementById("panel-shop") };
+    const tabs = { menu: document.getElementById("tab-menu"), nextRecipes: document.getElementById("tab-next-recipes"), shop: document.getElementById("tab-shop") };
+    const panels = { menu: document.getElementById("panel-menu"), nextRecipes: document.getElementById("panel-next-recipes"), shop: document.getElementById("panel-shop") };
     function select(which) {
       for (const k of Object.keys(tabs)) {
         tabs[k].setAttribute("aria-selected", String(k === which));
@@ -160,32 +168,36 @@
       }
     }
     tabs.menu.onclick = () => select("menu");
+    tabs.nextRecipes.onclick = () => select("nextRecipes");
     tabs.shop.onclick = () => select("shop");
 
     // Recipe cards
-    const recipesEl = document.getElementById("recipes");
-    for (const r of data.currentWeek.recipes) {
-      const d = document.createElement("details");
-      d.className = "card";
-      d.innerHTML = `
-        <summary>
-          <div class="meta">
-            <span class="tag">${r.cuisine}</span>
-            <span class="tag">${r.time} min</span>
-            <span class="tag protein">~${r.protein}g protein</span>
-          </div>
-          <h3>${r.name}</h3>
-          <div class="tagline">${r.tagline}</div>
-        </summary>
-        <div class="body">
-          <h4>Ingredients (dinner + tomorrow's lunch)</h4>
-          <ul>${r.ingredients.map(i => `<li>${i.item} <span class="qty">— ${i.qty}</span></li>`).join("")}</ul>
-          <h4>Method</h4>
-          <ol>${r.method.map(s => `<li>${s}</li>`).join("")}</ol>
-          <div class="lunchbox"><strong>Tomorrow's lunch:</strong> ${r.lunch}</div>
-        </div>`;
-      recipesEl.appendChild(d);
+    function renderRecipes(container, recipes) {
+      for (const r of recipes) {
+        const d = document.createElement("details");
+        d.className = "card";
+        d.innerHTML = `
+          <summary>
+            <div class="meta">
+              <span class="tag">${r.cuisine}</span>
+              <span class="tag">${r.time} min</span>
+              <span class="tag protein">~${r.protein}g protein</span>
+            </div>
+            <h3>${r.name}</h3>
+            <div class="tagline">${r.tagline}</div>
+          </summary>
+          <div class="body">
+            <h4>Ingredients (dinner + tomorrow's lunch)</h4>
+            <ul>${r.ingredients.map(i => `<li>${i.item} <span class="qty">— ${i.qty}</span></li>`).join("")}</ul>
+            <h4>Method</h4>
+            <ol>${r.method.map(s => `<li>${s}</li>`).join("")}</ol>
+            <div class="lunchbox"><strong>Tomorrow's lunch:</strong> ${r.lunch}</div>
+          </div>`;
+        container.appendChild(d);
+      }
     }
+    renderRecipes(document.getElementById("recipes"), data.currentWeek.recipes);
+    renderRecipes(document.getElementById("recipes-next"), data.nextWeek.recipes);
 
     // Next week's menu summary on the shopping tab
     document.getElementById("next-menu-list").innerHTML =
