@@ -3,109 +3,9 @@
 // Rules: 4 recipes/week, <30 min, 2 portions (dinner + lunch next day),
 // meat or fish, high protein, easy on the spice.
 window.MENU_DATA = {
-  generated: "2026-07-31",
+  generated: "2026-08-07",
 
   currentWeek: {
-    start: "2026-08-03",
-    label: "Week of 3 August",
-    recipes: [
-      {
-        name: "Chicken & cashew noodle stir-fry",
-        cuisine: "Asian",
-        time: 20,
-        protein: 45,
-        tagline: "Hoisin-glossed chicken, egg noodles and crunchy cashews.",
-        ingredients: [
-          { item: "Chicken breast", qty: "300g, sliced" },
-          { item: "Egg noodles", qty: "2 nests" },
-          { item: "Stir-fry vegetable mix", qty: "300g pack" },
-          { item: "Roasted cashews", qty: "50g" },
-          { item: "Hoisin sauce", qty: "3 tbsp" },
-          { item: "Soy sauce", qty: "2 tbsp" },
-          { item: "Garlic & ginger paste", qty: "1 tsp each" },
-          { item: "Sesame oil", qty: "1 tsp" }
-        ],
-        method: [
-          "Cook noodles per pack; drain.",
-          "Stir-fry the chicken in a screaming hot wok 4 min.",
-          "Add veg, garlic and ginger; 3 min more.",
-          "Toss in noodles, hoisin, soy, sesame oil and cashews; one minute to gloss."
-        ],
-        lunch: "Noodle boxes are the ideal desk lunch — cold or reheated."
-      },
-      {
-        name: "Creamy Tuscan chicken orzo",
-        cuisine: "Italian",
-        time: 25,
-        protein: 48,
-        tagline: "One-pan orzo with chicken, sun-dried tomatoes and spinach.",
-        ingredients: [
-          { item: "Chicken breast", qty: "300g, chunks" },
-          { item: "Orzo", qty: "150g" },
-          { item: "Sun-dried tomatoes", qty: "100g, chopped" },
-          { item: "Baby spinach", qty: "60g" },
-          { item: "Double cream", qty: "100ml" },
-          { item: "Parmesan", qty: "30g, grated" },
-          { item: "Chicken stock", qty: "400ml (1 cube)" },
-          { item: "Garlic", qty: "2 cloves" }
-        ],
-        method: [
-          "Brown the chicken in a deep pan 4 min; add garlic and sun-dried tomatoes.",
-          "Stir in orzo and stock; simmer 10 min, stirring now and then.",
-          "Add cream, spinach and parmesan; wilt and season.",
-          "It thickens as it sits — loosen lunch's portion with a splash of water."
-        ],
-        lunch: "Microwave 2½ min with a spoonful of water stirred through."
-      },
-      {
-        name: "Fish tacos with lime slaw (mild)",
-        cuisine: "Mexican",
-        time: 25,
-        protein: 38,
-        tagline: "Paprika-dusted white fish, crunchy slaw and yogurt crema.",
-        ingredients: [
-          { item: "White fish fillets (cod or haddock)", qty: "2 (about 280g)" },
-          { item: "Mini tortilla wraps", qty: "6" },
-          { item: "Coleslaw/slaw mix (undressed)", qty: "300g bag" },
-          { item: "Greek yogurt", qty: "150g" },
-          { item: "Limes", qty: "2" },
-          { item: "Avocado", qty: "1" },
-          { item: "Smoked paprika", qty: "1 tsp" }
-        ],
-        method: [
-          "Dust the fish with paprika, salt and a little oil; pan-fry 3–4 min a side.",
-          "Mix slaw with half the yogurt and the juice of 1 lime.",
-          "Loosen remaining yogurt with lime for the crema; slice the avocado.",
-          "Warm tortillas, flake in the fish, pile on slaw, avocado and crema."
-        ],
-        lunch: "Keep components separate; assemble (or bowl it over the slaw) at lunch."
-      },
-      {
-        name: "Honey-mustard pork chops with crushed new potatoes",
-        cuisine: "British",
-        time: 25,
-        protein: 46,
-        tagline: "Glazed chops, buttery crushed potatoes and green beans.",
-        ingredients: [
-          { item: "Pork loin chops", qty: "2 large" },
-          { item: "New potatoes", qty: "400g" },
-          { item: "Green beans", qty: "200g" },
-          { item: "Honey", qty: "1 tbsp" },
-          { item: "Wholegrain mustard", qty: "1 tbsp" },
-          { item: "Butter", qty: "knob" }
-        ],
-        method: [
-          "Boil new potatoes 15 min; beans in for the last 4.",
-          "Pan-fry the chops 4–5 min a side; rest on a plate.",
-          "Bubble honey and mustard in the pan 30 sec, then coat the chops.",
-          "Crush the potatoes with butter, salt and pepper — don't mash."
-        ],
-        lunch: "Slice the second chop over the potatoes and beans — good cold too."
-      }
-    ]
-  },
-
-  nextWeek: {
     start: "2026-08-10",
     label: "Week of 10 August",
     recipes: [
@@ -205,58 +105,163 @@ window.MENU_DATA = {
         ],
         lunch: "Flake the salmon through the potatoes and beans — great cold with a squeeze of lemon."
       }
+    ]
+  },
+
+  nextWeek: {
+    start: "2026-08-17",
+    label: "Week of 17 August",
+    recipes: [
+      {
+        name: "Chicken katsu curry rice bowls (mild)",
+        cuisine: "Asian",
+        time: 25,
+        protein: 40,
+        tagline: "Crispy panko chicken with a mild curry sauce and steamed rice.",
+        ingredients: [
+          { item: "Chicken breast fillets", qty: "2 (about 300g)" },
+          { item: "Panko breadcrumbs", qty: "80g" },
+          { item: "Plain flour", qty: "2 tbsp" },
+          { item: "Egg", qty: "1, beaten" },
+          { item: "Jasmine rice", qty: "150g" },
+          { item: "Mild curry sauce", qty: "1 jar or sachet" },
+          { item: "Vegetable oil", qty: "for frying" }
+        ],
+        method: [
+          "Cook the rice per pack instructions.",
+          "Flatten the chicken slightly; coat in flour, then egg, then panko.",
+          "Shallow-fry 3–4 min a side until golden and cooked through; rest, then slice.",
+          "Warm the curry sauce.",
+          "Serve the sliced chicken over rice, sauce spooned over."
+        ],
+        lunch: "Box chicken, rice and sauce separately; reheat rice and sauce, add chicken for the last minute to warm through."
+      },
+      {
+        name: "Quick beef ragu with pappardelle",
+        cuisine: "Italian",
+        time: 25,
+        protein: 38,
+        tagline: "Rich beef mince ragu tossed through ribbons of pappardelle.",
+        ingredients: [
+          { item: "Beef mince (5% fat)", qty: "350g" },
+          { item: "Pappardelle", qty: "180g" },
+          { item: "Passata", qty: "400g" },
+          { item: "Onion", qty: "1, finely diced" },
+          { item: "Garlic", qty: "2 cloves" },
+          { item: "Beef stock", qty: "100ml (1/2 cube)" },
+          { item: "Dried oregano", qty: "1 tsp" },
+          { item: "Parmesan", qty: "20g, grated" }
+        ],
+        method: [
+          "Cook the pappardelle per pack instructions.",
+          "Brown the mince with onion and garlic 6–7 min.",
+          "Add passata, stock and oregano; simmer 10 min until thickened.",
+          "Toss through the drained pasta; parmesan over to serve."
+        ],
+        lunch: "Reheats well — 2 min in the microwave with a splash of water stirred through."
+      },
+      {
+        name: "Turkey taco bowls with black beans & mild salsa",
+        cuisine: "Mexican",
+        time: 20,
+        protein: 38,
+        tagline: "Spiced turkey mince, black beans and rice with a mild fresh salsa.",
+        ingredients: [
+          { item: "Turkey mince", qty: "300g" },
+          { item: "Microwave long grain rice", qty: "2 pouches" },
+          { item: "Black beans", qty: "1 tin (400g), drained" },
+          { item: "Cherry tomatoes", qty: "150g, diced" },
+          { item: "Red onion", qty: "1/4, finely diced" },
+          { item: "Lime", qty: "1" },
+          { item: "Fajita seasoning (mild)", qty: "1 tbsp" },
+          { item: "Soured cream", qty: "2 tbsp" }
+        ],
+        method: [
+          "Brown the turkey mince with fajita seasoning 6–7 min.",
+          "Stir in the black beans and warm through 2 min.",
+          "Mix tomatoes, red onion and a squeeze of lime for the salsa.",
+          "Heat the rice, then build bowls with mince, beans, salsa and a spoon of soured cream."
+        ],
+        lunch: "Keep the salsa separate and add it cold at lunch to keep it fresh."
+      },
+      {
+        name: "Gammon steaks with parsley sauce & mash",
+        cuisine: "British",
+        time: 25,
+        protein: 44,
+        tagline: "Classic gammon and creamy parsley sauce with buttery mash.",
+        ingredients: [
+          { item: "Gammon steaks", qty: "2 (about 350g)" },
+          { item: "Potatoes", qty: "600g, peeled and chunked" },
+          { item: "Butter", qty: "2 tbsp" },
+          { item: "Plain flour", qty: "1 tbsp" },
+          { item: "Milk", qty: "300ml" },
+          { item: "Fresh parsley", qty: "small bunch, chopped" },
+          { item: "Peas", qty: "200g" }
+        ],
+        method: [
+          "Boil the potatoes 15 min until tender.",
+          "Grill or pan-fry the gammon steaks 4–5 min a side.",
+          "Melt butter in a small pan, stir in flour 1 min, then gradually whisk in milk until thickened. Stir in parsley.",
+          "Mash the potatoes with butter and a splash of milk; boil the peas 3 min.",
+          "Plate the gammon with parsley sauce, mash and peas."
+        ],
+        lunch: "Reheat gently — the sauce may need a splash of milk stirred in."
+      }
     ],
     shoppingList: [
       {
         category: "Meat & fish",
         items: [
-          { name: "Beef mince (5% fat)", qty: "400g", ocado: "lean beef mince 5%" },
-          { name: "Raw king prawns", qty: "300g", ocado: "raw king prawns" },
-          { name: "Chicken thigh fillets", qty: "400g", ocado: "chicken thigh fillets" },
-          { name: "Salmon fillets", qty: "2 fillets", ocado: "salmon fillets" }
+          { name: "Chicken breast fillets", qty: "2 (about 300g)", ocado: "chicken breast fillets" },
+          { name: "Beef mince (5% fat)", qty: "350g", ocado: "lean beef mince 5%" },
+          { name: "Turkey mince", qty: "300g", ocado: "turkey mince" },
+          { name: "Gammon steaks", qty: "2 (about 350g)", ocado: "gammon steaks" }
         ]
       },
       {
         category: "Fruit & veg",
         items: [
-          { name: "Sugar snap peas", qty: "160g", ocado: "sugar snap peas" },
-          { name: "Spring onions", qty: "1 bunch", ocado: "spring onions" },
-          { name: "Cherry tomatoes", qty: "500g (three meals)", ocado: "cherry tomatoes" },
-          { name: "Baby spinach", qty: "small bag", ocado: "baby spinach" },
-          { name: "Cucumber", qty: "1", ocado: "cucumber" },
+          { name: "Onion", qty: "1", ocado: "onion" },
+          { name: "Garlic", qty: "1 bulb", ocado: "garlic" },
+          { name: "Cherry tomatoes", qty: "150g", ocado: "cherry tomatoes" },
           { name: "Red onion", qty: "1", ocado: "red onions" },
-          { name: "New potatoes", qty: "400g", ocado: "new potatoes" },
-          { name: "Green beans", qty: "160g", ocado: "green beans" },
-          { name: "Lemons", qty: "3", ocado: "lemons" },
-          { name: "Garlic", qty: "1 bulb", ocado: "garlic" }
+          { name: "Lime", qty: "1", ocado: "limes" },
+          { name: "Potatoes", qty: "600g", ocado: "potatoes" },
+          { name: "Frozen peas", qty: "200g", ocado: "frozen peas" },
+          { name: "Fresh parsley", qty: "1 bunch", ocado: "fresh parsley" }
         ]
       },
       {
         category: "Dairy & chilled",
         items: [
-          { name: "Greek yogurt", qty: "500g pot (souvlaki + breakfasts)", ocado: "greek yogurt" },
-          { name: "Parmesan", qty: "small wedge", ocado: "parmesan" }
+          { name: "Free range eggs", qty: "1 (buy a 6-pack)", ocado: "free range eggs" },
+          { name: "Parmesan", qty: "small wedge", ocado: "parmesan" },
+          { name: "Soured cream", qty: "small pot", ocado: "soured cream" },
+          { name: "Milk", qty: "300ml", ocado: "whole milk" }
         ]
       },
       {
         category: "Cupboard & bakery",
         items: [
-          { name: "Linguine", qty: "500g bag", ocado: "linguine" },
-          { name: "Green pesto", qty: "1 jar", ocado: "green pesto" },
-          { name: "Microwave jasmine rice", qty: "2 pouches", ocado: "microwave jasmine rice" },
-          { name: "Microwave long grain rice", qty: "2 pouches", ocado: "microwave long grain rice" }
+          { name: "Panko breadcrumbs", qty: "1 pack", ocado: "panko breadcrumbs" },
+          { name: "Jasmine rice", qty: "150g", ocado: "jasmine rice" },
+          { name: "Mild curry sauce", qty: "1 jar or sachet", ocado: "mild curry sauce" },
+          { name: "Pappardelle", qty: "1 pack", ocado: "pappardelle pasta" },
+          { name: "Passata", qty: "400g", ocado: "passata" },
+          { name: "Microwave long grain rice", qty: "2 pouches", ocado: "microwave long grain rice" },
+          { name: "Black beans", qty: "1 tin", ocado: "black beans" },
+          { name: "Fajita seasoning (mild)", qty: "1 packet", ocado: "mild fajita seasoning" }
         ]
       },
       {
         category: "Probably in your cupboard",
         items: [
-          { name: "Soy sauce", qty: "", ocado: "soy sauce", staple: true },
-          { name: "Honey", qty: "", ocado: "honey", staple: true },
-          { name: "Garlic & ginger paste", qty: "", ocado: "ginger paste", staple: true },
+          { name: "Plain flour", qty: "", ocado: "plain flour", staple: true },
+          { name: "Vegetable oil", qty: "", ocado: "vegetable oil", staple: true },
           { name: "Dried oregano", qty: "", ocado: "dried oregano", staple: true },
-          { name: "Sesame seeds", qty: "", ocado: "sesame seeds", staple: true },
-          { name: "Butter", qty: "", ocado: "butter", staple: true },
-          { name: "Olive oil", qty: "", ocado: "olive oil", staple: true }
+          { name: "Beef stock cubes", qty: "", ocado: "beef stock cubes", staple: true },
+          { name: "Butter", qty: "", ocado: "butter", staple: true }
         ]
       }
     ]
